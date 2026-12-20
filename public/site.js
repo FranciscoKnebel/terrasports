@@ -7,6 +7,12 @@ function setMenu(open) {
   toggle.setAttribute('aria-expanded', String(open));
 }
 
+// Reset the compact menu when the full navigation replaces its button.
+const menuLayout = new ResizeObserver(([entry]) => {
+  if (!entry.contentRect.width && menu.classList.contains('open')) setMenu(false);
+});
+menuLayout.observe(toggle);
+
 toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
 document.addEventListener('click', event => {
   if (!toggle.contains(event.target)) setMenu(false);
