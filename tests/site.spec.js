@@ -189,3 +189,21 @@ test('mapa e rotas apontam para o ponto cadastrado e há atalho para o rodapé',
   await page.getByText('Pular mapa').press('Enter');
   await expect(page.getByRole('contentinfo')).toBeFocused();
 });
+
+test('a página bloqueia scripts de métricas injetados pelo proxy', async ({ page }) => {
+  const beacon = 'https://static.cloudflareinsights.com/beacon.min.js';
+  await page.route(beacon, route => route.fulfill({
+    contentType: 'application/javascript',
+    body: 'window.analyticsLoaded = true',
+  }));
+  const blocked = await page.evaluate(src => new Promise(resolve => {
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = src;
+    script.onload = () => resolve(false);
+    script.onerror = () => resolve(true);
+    document.body.append(script);
+  }), beacon);
+  expect(blocked).toBe(true);
+  await expect(page.locator('html')).toHaveClass(/\bjs\b/);
+});
