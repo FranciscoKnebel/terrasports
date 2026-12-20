@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "start": "npx --yes serve@14.2.8 public --listen 4173",
-    "test": "playwright test"
+    "test": "node --test tests/build.mjs && playwright test",
+    "build": "node scripts/build.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

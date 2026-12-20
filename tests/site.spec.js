@@ -4,8 +4,9 @@ const AxeBuilder = require('@axe-core/playwright').default;
 const profile = 'https://www.instagram.com/terra_sports_ct/';
 
 test.beforeEach(async ({ page }) => {
-  // Keep the suite independent of Instagram availability and changing posts.
+  // Keep tests independent of third-party content and network availability.
   await page.route(profile + 'embed/**', route => route.abort());
+  await page.route('https://www.google.com/maps**', route => route.abort());
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
 });
@@ -34,7 +35,7 @@ test('acessibilidade da página e das modalidades expandidas', async ({ page, is
 
 test('mensagens personalizadas do WhatsApp identificam a origem no site', async ({ page }) => {
   const links = page.locator('a[href^="https://wa.me/555531950556?text="]');
-  await expect(links).toHaveCount(7);
+  await expect(links).toHaveCount(8);
   for (const link of await links.all()) {
     const url = new URL(await link.getAttribute('href'));
     expect(url.searchParams.get('text')).toContain('Vim pelo site');
@@ -64,7 +65,7 @@ test('menu, atalhos de teclado e contato técnico', async ({ page, isMobile }) =
 
 test('feed indisponível preserva perfil, destaques e endereço', async ({ page }) => {
   await page.locator('#instagram').scrollIntoViewIfNeeded();
-  await expect(page.locator('iframe')).toHaveAttribute('src', profile + 'embed/?hl=pt-br');
+  await expect(page.locator('.feed iframe')).toHaveAttribute('src', profile + 'embed/?hl=pt-br');
   await expect(page.locator('.intro a')).toHaveAttribute('href', profile);
   await expect(page.locator('#destaques a')).toHaveCount(2);
   await expect(page.locator('address')).toContainText('98700-115');
@@ -103,7 +104,7 @@ test('voltar ao modo compacto não reabre o menu', async ({ page }) => {
   await expect(page.getByRole('navigation')).toBeHidden();
 });
 
-const widths = [320, 360, 375, 390, 412, 430, 600, 680, 681, 768, 780, 781, 820, 980, 981, 1024, 1180, 1181, 1280, 1440, 1920];
+const widths = [320, 360, 375, 390, 412, 430, 600, 680, 681, 768, 780, 781, 820, 980, 981, 1024, 1136, 1137, 1180, 1181, 1280, 1440, 1920];
 
 async function checkLayout(page, width) {
   await page.setViewportSize({ width, height: 844 });
@@ -163,4 +164,28 @@ test('incorporação acompanha a altura informada pelo Instagram', async ({ page
   await page.locator('#instagram').scrollIntoViewIfNeeded();
   await expect(page.getByTitle('Publicações de @terra_sports_ct no Instagram')).toHaveCSS('height', '472px');
   await expect(page.locator('.feed-fallback')).toBeHidden();
+});
+
+test('Funcional Kids tem seção e mensagem próprias', async ({ page }) => {
+  const menu = page.getByRole('button', { name: 'Menu' });
+  if (await menu.isVisible()) await menu.click();
+  await page.getByRole('navigation').getByText('Funcional Kids').click();
+  const kids = page.getByRole('region', { name: 'Funcional Kids' });
+  await expect(kids).toBeFocused();
+  const url = new URL(await kids.getByRole('link').getAttribute('href'));
+  expect(url.searchParams.get('text')).toContain('Funcional Kids');
+});
+
+test('mapa e rotas apontam para o ponto cadastrado e há atalho para o rodapé', async ({ page }) => {
+  const { geo } = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  const coords = `${geo.latitude},${geo.longitude}`;
+  const frame = page.getByTitle(/Terra Sports no Google Maps/);
+  const map = new URL(await frame.getAttribute('src'));
+  expect(map.searchParams.get('q')).toBe(coords);
+  expect(map.searchParams.get('output')).toBe('embed');
+  const directions = page.getByText('Como chegar pelo Google Maps');
+  await expect(directions).toBeVisible();
+  expect(new URL(await directions.getAttribute('href')).searchParams.get('destination')).toBe(coords);
+  await page.getByText('Pular mapa').press('Enter');
+  await expect(page.getByRole('contentinfo')).toBeFocused();
 });
