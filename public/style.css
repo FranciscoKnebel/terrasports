@@ -67,7 +67,7 @@ header { position: relative; z-index: 2; border-bottom: 1px solid #ffffff16; }
 .bar { min-height: 86px; gap: 16px; padding-block: 10px; }
 .brand { min-height: 44px; gap: 10px; font: 900 1.1875rem/.99 Orbitron, sans-serif; text-transform: uppercase; letter-spacing: .04em; }
 .brand span { transform: skew(-9deg); }
-nav { gap: clamp(22px, 2.6vw, 42px); font-size: 0.9375rem; font-weight: 700; }
+nav { gap: clamp(16px, 2vw, 32px); font-size: 0.9375rem; font-weight: 700; }
 nav a { display: flex; justify-content: center; min-width: 44px; align-items: center; min-height: 44px; }
 nav a[aria-current] { color: var(--accent); font-weight: 800; }
 .button {
@@ -195,6 +195,40 @@ details[open] summary svg { transform: rotate(45deg); }
 .link svg, .connections svg, h2 svg { color: #df460b; }
 .link svg { width: 18px; }
 .link:hover, .connections a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.kids {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  overflow: hidden;
+  margin-bottom: clamp(48px, 5vw, 80px);
+  border-radius: 16px;
+  color: white;
+  background: var(--ink);
+  scroll-margin-top: 24px;
+}
+.kids > div { padding: clamp(28px, 4vw, 64px); padding-right: 0; }
+.kids h2 { display: block; font-size: clamp(2.5rem, 4.5vw, 4rem); }
+.kids p { margin-block: 18px 24px; max-width: 43ch; }
+.kids .button { width: fit-content; gap: 12px; }
+.kids img {
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(90deg, transparent, black 18%);
+}
+.kids:focus-visible, #rodape:focus-visible { outline: 3px solid white; outline-offset: -5px; }
+.map {
+  position: relative;
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: clamp(28px, 4vw, 56px);
+}
+.map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 35vw, 420px);
+  border: 0;
+  border-radius: 14px;
+}
 .visit { background: #f2f5f8; }
 .visit .wrap { display: grid; grid-template-columns: 1fr 1fr; }
 .visit section { scroll-margin-top: 35px; }
@@ -316,6 +350,8 @@ html:not(.js) #destaques { margin-top: 28px; }
   #horarios { padding-right: 7%; }
   #localizacao { padding-left: 7%; }
 
+}
+@container page (max-width: 71rem) {
   .bar { flex-wrap: wrap; gap: 12px; min-height: 70px; }
   .contact { margin-left: auto; }
   .js .contact { margin-left: 0; }
@@ -359,6 +395,12 @@ html:not(.js) #destaques { margin-top: 28px; }
   .feed { grid-column: auto; grid-row: auto; max-width: none; }
   #destaques { max-width: none; }
   #destaques a { font-size: 0.9375rem; }
+  .kids { grid-template-columns: minmax(0, 1fr); }
+  .kids img { grid-row: 1; mask-image: linear-gradient(black 78%, transparent); }
+  .kids > div { padding: 12px 6% 28px; }
+  .kids h2 { font-size: 2.25rem; }
+  .kids p { margin-block: 14px 18px; max-width: none; }
+  .kids .button { padding: 12px 14px; font-size: 0.9375rem; }
   .visit .wrap { display: block; }
   #horarios { padding: 0 0 38px; }
   #localizacao { padding: 38px 0 0; border: 0; border-top: 1px solid #c7d1dc; }
