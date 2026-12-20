@@ -29,6 +29,15 @@ test('acessibilidade da página e das modalidades expandidas', async ({ page, is
   await audit();
 });
 
+test('mensagens personalizadas do WhatsApp identificam a origem no site', async ({ page }) => {
+  const links = page.locator('a[href^="https://wa.me/555531950556?text="]');
+  await expect(links).toHaveCount(7);
+  for (const link of await links.all()) {
+    const url = new URL(await link.getAttribute('href'));
+    expect(url.searchParams.get('text')).toContain('Vim pelo site');
+  }
+});
+
 test('menu, atalhos de teclado e contato técnico', async ({ page, isMobile }) => {
   if (isMobile) {
     const button = page.getByRole('button', { name: 'Menu' });
