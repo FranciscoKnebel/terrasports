@@ -1,0 +1,7 @@
+{
+  "name": "terra-sports",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve@14.2.8 public --listen 4173"
+  }
+}
