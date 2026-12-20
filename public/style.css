@@ -116,6 +116,9 @@ em { color: var(--accent); }
 .more svg { width: 18px; }
 .more:hover, nav a:hover { color: var(--accent); }
 .seal {
+  background: #081424e6;
+  border-radius: 50%;
+  padding: 4px;
   position: absolute;
   right: -8px;
   bottom: 30px;
@@ -155,7 +158,7 @@ summary {
 summary::-webkit-details-marker { display: none; }
 summary img { position: absolute; inset: 0; z-index: -2; transition: transform .35s; }
 summary:hover img { transform: scale(1.055); }
-summary::after { background: linear-gradient(transparent 28%, #07122335 48%, #05101ffa); z-index: -1; }
+summary::after { background: linear-gradient(transparent 28%, #07122335 48%, #05101fc4 82%, #05101ffa); z-index: -1; }
 summary span { font-size: clamp(24px, 2.2vw, 35px); line-height: 1; }
 summary svg {
   background: var(--accent);
@@ -234,7 +237,7 @@ footer .more svg { transform: rotate(180deg); }
   details + details { margin-top: 12px; }
   summary { aspect-ratio: auto; height: 118px; align-items: center; padding: 22px; }
   summary::after { background: linear-gradient(90deg, var(--ink) 20%, transparent 75%, #05101fc2); }
-  summary img { width: 72%; left: auto; object-position: center 21%; }
+  summary img { width: 72%; left: auto; object-position: center 14%; mask-image: linear-gradient(90deg, transparent, black 26%); }
   summary span { font-size: 30px; }
   summary svg { width: 32px; height: 32px; }
   .description { padding: 18px 8px; }
@@ -278,7 +281,7 @@ footer .more svg { transform: rotate(180deg); }
   .hero .wrap { padding-block: min(64vw, 295px) 40px; }
   .hero picture { height: min(91vw, 415px); }
   .hero picture img { object-position: 84% top; }
-  .hero picture::after { background: linear-gradient(0deg, var(--ink) 1%, #081424cf 18%, transparent 54%); }
+  .hero picture::after { background: linear-gradient(0deg, var(--ink) 1%, #081424eb 18%, transparent 54%); }
   .eyebrow { font-size: clamp(9px, 2.6vw, 12px); letter-spacing: .115em; gap: 8px; }
   .eyebrow::before { width: 24px; }
   h1 { font-size: min(19.2vw, 96px); margin-block: 15px 20px; }
@@ -292,8 +295,8 @@ footer .more svg { transform: rotate(180deg); }
   summary { padding: 16px; height: 108px; }
   summary span { max-width: 55%; font-size: 26px; }
   summary::after { background: linear-gradient(90deg, var(--ink) 22%, #081424c4 42%, #0814240a 72%, #08142473); }
-  summary img { width: 62%; object-position: center 10%; }
-  details:nth-child(n+4) img { right: 12%; mask-image: linear-gradient(90deg, transparent 0%, black 46% 92%, transparent); }
+  summary img { width: 62%; object-position: center 4%; }
+  details:nth-child(n+4) img { right: 7%; mask-image: linear-gradient(90deg, transparent, black 31% 86%, transparent); }
   .visit h2 { font-size: 33px; margin-bottom: 24px; }
   dl { font-size: 15px; }
   footer .wrap { gap: 24px 8px; }

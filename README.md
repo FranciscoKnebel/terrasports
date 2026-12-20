@@ -33,7 +33,7 @@ Fontes públicas consultadas em 20 de dezembro de 2026. O [perfil compartilhado 
 
 ### Identidade visual e créditos
 
-O símbolo em SVG e a assinatura horizontal foram desenhados para o site a partir da marca pública do Instagram. As imagens são ilustrações fotográficas geradas por IA para esta proposta. Elas não documentam o espaço, os alunos ou a equipe. Validar a marca e as imagens com a academia antes de publicar.
+O símbolo em SVG e a assinatura horizontal foram desenhados para o site a partir da marca pública do Instagram. As ilustrações esportivas foram geradas por IA para esta proposta. Para novas imagens de pessoas, prefira formas abstratas, silhuetas estilizadas e rostos simplificados. Evite o fotorrealismo. Validar a marca e as imagens com a academia antes de publicar.
 
 Fontes obtidas via Fontsource e distribuídas com as licenças SIL Open Font License em `public/assets/` — Manrope Variable 5.3.2, Barlow Condensed 5.3.1 e Orbitron 5.3.1.
 
