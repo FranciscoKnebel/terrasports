@@ -32,3 +32,38 @@ document.documentElement.classList.add('js');
 document.addEventListener('focusin', event => {
   if (!menu.contains(event.target) && event.target !== toggle) setMenu(false);
 });
+
+// Instagram reports a new height when the grid loads or changes width.
+const feed = document.querySelector('.feed');
+const frame = feed.querySelector('iframe');
+const fallback = feed.querySelector('.feed-fallback');
+let measured = false;
+
+window.addEventListener('message', event => {
+  if (event.origin !== 'https://www.instagram.com' || event.source !== frame.contentWindow) return;
+  let message;
+  try {
+    message = JSON.parse(event.data);
+  } catch {
+    return;
+  }
+  const height = message?.details?.height;
+  if (message?.type !== 'MEASURE' || !Number.isFinite(height) || height < 200 || height > 1200) return;
+  measured = true;
+  fallback.hidden = true;
+  frame.hidden = false;
+  frame.style.height = Math.ceil(height) + 'px';
+});
+
+// A blocked iframe may never emit load. Start the timeout only when it comes into view.
+const observer = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  observer.disconnect();
+  setTimeout(() => {
+    if (!measured) {
+      frame.hidden = true;
+      fallback.hidden = false;
+    }
+  }, 7000);
+});
+observer.observe(frame);

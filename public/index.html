@@ -20,14 +20,14 @@
     "@context": "https://schema.org",
     "@type": "ExerciseGym",
     "name": "Terra Sports",
-    "legalName": "Terra Sports - Centro de Treinamento Funcional Ltda",
+    "legalName": "Terra Sports Centro de Treinamento Funcional Ltda",
     "telephone": "+5555981183206",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Rua Sete de Setembro, 55, Centro",
       "addressLocality": "Ijuí",
       "addressRegion": "RS",
-      "postalCode": "98700-000",
+      "postalCode": "98700-115",
       "addressCountry": "BR"
     },
     "geo": {"@type":"GeoCoordinates","latitude":-28.3929676,"longitude":-53.9170904},
@@ -63,6 +63,7 @@
       </button>
       <nav aria-label="Principal" id="menu">
         <a href="#inicio" aria-current="location">Início</a>
+        <a href="#instagram">Instagram</a>
         <a href="#modalidades">Modalidades</a>
         <a href="#horarios">Horários</a>
         <a href="#localizacao">Localização</a>
@@ -72,7 +73,7 @@
       </a>
     </div>
   </header>
-  <main id="conteudo">
+  <main id="conteudo" tabindex="-1">
     <section class="hero" aria-label="Terra Sports">
       <picture>
         <source srcset="assets/cordas-sm.webp" media="(max-width: 680px)">
@@ -91,6 +92,34 @@
           <text><textPath href="#arc" textLength="294">TERRA SPORTS • CENTRO DE TREINAMENTO • </textPath></text>
           <image href="assets/terra.svg" width="57" height="48" x="31.5" y="38"/>
         </svg>
+      </div>
+    </section>
+    <section id="instagram" aria-labelledby="titulo-instagram">
+      <div class="wrap social">
+        <div class="intro">
+          <h2 id="titulo-instagram">Novidades no Instagram</h2>
+          <p>Acompanhe os avisos da equipe, as novidades das turmas e os treinos da Terra Sports.</p>
+          <a class="button" href="https://www.instagram.com/terra_sports_ct/" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true"><use href="#insta"/></svg> @terra_sports_ct
+            <svg aria-hidden="true"><use href="#up-right"/></svg>
+          </a>
+        </div>
+        <div class="feed">
+          <a class="skip" href="#destaques">Pular publicações incorporadas</a>
+          <iframe title="Publicações de @terra_sports_ct no Instagram" loading="lazy"
+            src="https://www.instagram.com/terra_sports_ct/embed/?hl=pt-br"
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <p class="feed-fallback" hidden>O feed não carregou. <a href="https://www.instagram.com/terra_sports_ct/" target="_blank" rel="noopener noreferrer">Ver publicações no Instagram</a></p>
+        </div>
+        <div id="destaques" tabindex="-1">
+          <h3>Destaques da equipe</h3>
+          <a href="https://www.instagram.com/terra_sports_ct/p/Dg0tIPCExz5/" target="_blank" rel="noopener noreferrer">
+            Como o funcional ajuda no dia a dia <svg aria-hidden="true"><use href="#up-right"/></svg>
+          </a>
+          <a href="https://www.instagram.com/terra_sports_ct/p/Dgzn9hEjpbi/" target="_blank" rel="noopener noreferrer">
+            Spinning no ritmo de cada aluno <svg aria-hidden="true"><use href="#up-right"/></svg>
+          </a>
+        </div>
       </div>
     </section>
     <section id="modalidades" class="wrap section">
@@ -167,7 +196,7 @@
         </section>
         <section id="localizacao">
           <h2><svg aria-hidden="true"><use href="#pin"/></svg>Localização</h2>
-          <address>Rua Sete de Setembro, 55<br>Centro, Ijuí – RS, 98700-000</address>
+          <address>Rua Sete de Setembro, 55<br>Centro, Ijuí, RS, 98700-115</address>
           <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=-28.3929676,-53.9170904" target="_blank" rel="noopener">Como chegar pelo Google Maps <svg aria-hidden="true"><use href="#up-right"/></svg></a>
           <div class="connections">
             <a aria-label="Ligar para (55) 98118-3206" href="tel:+5555981183206"><svg aria-hidden="true"><use href="#phone"/></svg>(55) 98118-3206</a>
@@ -184,7 +213,11 @@
         <img src="assets/terra.svg" alt="" width="54" height="45">
         <span>Terra<br>Sports</span>
       </a>
-      <p>Terra Sports – Centro de Treinamento Funcional Ltda<br>CNPJ 42.846.366/0001-26</p>
+      <div class="credits">
+        <p>© 2026 Terra Sports. Todos os direitos reservados.</p>
+        <p>CNPJ 42.846.366/0001-26</p>
+        <a href="https://knebel.inf.br" target="_blank" rel="noopener noreferrer">Contato técnico</a>
+      </div>
       <a href="#inicio" class="more">Voltar ao topo <svg aria-hidden="true"><use href="#down"/></svg></a>
     </div>
   </footer>
