@@ -37,7 +37,7 @@
   }
   </script>
 </head>
-<body id="inicio">
+<body id="inicio" tabindex="-1">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
@@ -61,7 +61,7 @@
       <button type="button" class="toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
       </button>
-      <nav aria-label="Principal" id="menu">
+      <nav aria-label="Principal" id="menu" tabindex="-1">
         <a href="#inicio" aria-current="location">Início</a>
         <a href="#instagram">Instagram</a>
         <a href="#modalidades">Modalidades</a>
@@ -80,7 +80,7 @@
         <img src="assets/cordas.webp" alt="" width="1881" height="836" fetchpriority="high">
       </picture>
       <div class="wrap">
-        <p class="eyebrow">Centro de treinamento <span></span> Ijuí, RS</p>
+        <p class="eyebrow"><span>Centro de treinamento</span> <span>Ijuí, RS</span></p>
         <h1>Seu treino.<br><em>Seu ritmo.</em></h1>
         <p class="lead">Treinamento personalizado e acompanhamento de perto para você evoluir dentro e fora da academia.</p>
         <div class="actions">
@@ -94,7 +94,7 @@
         </svg>
       </div>
     </section>
-    <section id="instagram" aria-labelledby="titulo-instagram">
+    <section id="instagram" tabindex="-1" aria-labelledby="titulo-instagram">
       <div class="wrap social">
         <div class="intro">
           <h2 id="titulo-instagram">Novidades no Instagram</h2>
@@ -122,8 +122,8 @@
         </div>
       </div>
     </section>
-    <section id="modalidades" class="wrap section">
-      <h2>Nossas modalidades</h2>
+    <section id="modalidades" tabindex="-1" aria-labelledby="titulo-modalidades" class="wrap section">
+      <h2 id="titulo-modalidades">Nossas modalidades</h2>
       <div class="sports">
         <details name="treino">
           <summary>
@@ -133,7 +133,7 @@
           </summary>
           <div class="description">
             <p>Agachar, empurrar e levantar peso são movimentos que também fazem parte do dia a dia. No funcional, você pratica esses movimentos com exercícios de força, equilíbrio e mobilidade adaptados ao seu ritmo.</p>
-            <a class="link" href="https://wa.me/555531950556?text=Ol%C3%A1%2C%20Terra%20Sports%21%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20funcional.%20Quais%20s%C3%A3o%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Consultar horários <svg aria-hidden="true"><use href="#up-right"/></svg></a>
+            <a class="link" aria-label="Consultar horários de funcional pelo WhatsApp" href="https://wa.me/555531950556?text=Ol%C3%A1%2C%20Terra%20Sports%21%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20funcional.%20Quais%20s%C3%A3o%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Consultar horários <svg aria-hidden="true"><use href="#up-right"/></svg></a>
           </div>
         </details>
         <details name="treino">
@@ -144,7 +144,7 @@
           </summary>
           <div class="description">
             <p>Pedale em grupo na bicicleta estacionária. Ao longo da aula, você ajusta a resistência e a velocidade com orientação do professor, alternando momentos de esforço e recuperação.</p>
-            <a class="link" href="https://wa.me/555531950556?text=Ol%C3%A1%2C%20Terra%20Sports%21%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20spinning.%20Quais%20s%C3%A3o%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Consultar horários <svg aria-hidden="true"><use href="#up-right"/></svg></a>
+            <a class="link" aria-label="Consultar horários de spinning pelo WhatsApp" href="https://wa.me/555531950556?text=Ol%C3%A1%2C%20Terra%20Sports%21%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20spinning.%20Quais%20s%C3%A3o%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Consultar horários <svg aria-hidden="true"><use href="#up-right"/></svg></a>
           </div>
         </details>
         <details name="treino">
@@ -155,7 +155,7 @@
           </summary>
           <div class="description">
             <p>Aprenda a combinar guarda, golpes e deslocamentos. Os exercícios de técnica e a sequência de movimentos trabalham a coordenação, a agilidade e o fôlego.</p>
-            <a class="link" href="https://wa.me/555531950556?text=Ol%C3%A1%2C%20Terra%20Sports%21%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20boxe.%20Quais%20s%C3%A3o%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Consultar horários <svg aria-hidden="true"><use href="#up-right"/></svg></a>
+            <a class="link" aria-label="Consultar horários de boxe pelo WhatsApp" href="https://wa.me/555531950556?text=Ol%C3%A1%2C%20Terra%20Sports%21%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20boxe.%20Quais%20s%C3%A3o%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Consultar horários <svg aria-hidden="true"><use href="#up-right"/></svg></a>
           </div>
         </details>
         <details name="treino">
@@ -166,7 +166,7 @@
           </summary>
           <div class="description">
             <p>Quer retomar a atividade física? Converse com a equipe sobre seu histórico, suas limitações e as orientações dos profissionais que acompanham você. A partir daí, vocês podem planejar o retorno aos treinos.</p>
-            <a class="link" href="https://wa.me/555531950556?text=Ol%C3%A1%2C%20Terra%20Sports%21%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20reabilita%C3%A7%C3%A3o%20f%C3%ADsica.%20Quais%20s%C3%A3o%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Consultar horários <svg aria-hidden="true"><use href="#up-right"/></svg></a>
+            <a class="link" aria-label="Consultar horários de reabilitação física pelo WhatsApp" href="https://wa.me/555531950556?text=Ol%C3%A1%2C%20Terra%20Sports%21%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20reabilita%C3%A7%C3%A3o%20f%C3%ADsica.%20Quais%20s%C3%A3o%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Consultar horários <svg aria-hidden="true"><use href="#up-right"/></svg></a>
           </div>
         </details>
         <details name="treino">
@@ -177,25 +177,25 @@
           </summary>
           <div class="description">
             <p>O que seu esporte exige de você? A preparação combina exercícios de força, potência, resistência e agilidade de acordo com a sua modalidade e os seus objetivos.</p>
-            <a class="link" href="https://wa.me/555531950556?text=Ol%C3%A1%2C%20Terra%20Sports%21%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20prepara%C3%A7%C3%A3o%20esportiva.%20Quais%20s%C3%A3o%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Consultar horários <svg aria-hidden="true"><use href="#up-right"/></svg></a>
+            <a class="link" aria-label="Consultar horários de preparação esportiva pelo WhatsApp" href="https://wa.me/555531950556?text=Ol%C3%A1%2C%20Terra%20Sports%21%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20prepara%C3%A7%C3%A3o%20esportiva.%20Quais%20s%C3%A3o%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Consultar horários <svg aria-hidden="true"><use href="#up-right"/></svg></a>
           </div>
         </details>
       </div>
     </section>
     <div class="visit">
       <div class="wrap section">
-        <section id="horarios">
-          <h2><svg aria-hidden="true"><use href="#clock"/></svg>Horários</h2>
+        <section id="horarios" tabindex="-1" aria-labelledby="titulo-horarios">
+          <h2 id="titulo-horarios"><svg aria-hidden="true"><use href="#clock"/></svg>Horários</h2>
           <dl>
-            <div><dt>Segunda a sexta</dt><dd>6h às 10h <span>e</span> 17h às 21h</dd></div>
+            <div><dt>Segunda a sexta</dt><dd><span>6h às 10h</span> <span>e 17h às 21h</span></dd></div>
             <div><dt>Sábado</dt><dd>8h às 10h</dd></div>
             <div><dt>Domingo</dt><dd>Fechado</dd></div>
           </dl>
           <p>Os horários das aulas variam por modalidade.</p>
           <a class="link" href="https://wa.me/555531950556?text=Ol%C3%A1%21%20Vim%20pelo%20site.%20Quais%20s%C3%A3o%20os%20hor%C3%A1rios%20das%20turmas%3F" target="_blank" rel="noopener">Consultar turmas no WhatsApp <svg aria-hidden="true"><use href="#up-right"/></svg></a>
         </section>
-        <section id="localizacao">
-          <h2><svg aria-hidden="true"><use href="#pin"/></svg>Localização</h2>
+        <section id="localizacao" tabindex="-1" aria-labelledby="titulo-localizacao">
+          <h2 id="titulo-localizacao"><svg aria-hidden="true"><use href="#pin"/></svg>Localização</h2>
           <address>Rua Sete de Setembro, 55<br>Centro, Ijuí, RS, 98700-115</address>
           <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=-28.3929676,-53.9170904" target="_blank" rel="noopener">Como chegar pelo Google Maps <svg aria-hidden="true"><use href="#up-right"/></svg></a>
           <div class="connections">
