@@ -1,9 +1,8 @@
-name: Deploy static content to Pages
+name: Publicar homologação Terra Sports
 
 on:
   push:
-    branches: ["main"]
-  workflow_dispatch:
+    branches: ["homologacao"]
 
 permissions:
   contents: read
@@ -16,20 +15,26 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || github.event.repository.has_pages
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}homologacao/
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v6
       - name: Setup Pages
         uses: actions/configure-pages@v6
+      - name: Preparar versão de homologação
+        run: |
+          mkdir -p site/homologacao
+          cp -R public/. site/homologacao/
+          sed -i '/<head>/a\  <meta name="robots" content="noindex, nofollow">' site/homologacao/index.html
+          sed -i 's|/terrasports/assets/|/terrasports/homologacao/assets/|g' site/homologacao/index.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: public
+          path: site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
